@@ -39,7 +39,7 @@
 
   /* ---- top bar ---- */
   header.bar{
-    display:flex; align-items:center; justify-content:space-between;
+    display:flex; align-items:flex-start; justify-content:space-between;
     padding: 22px 20px 14px;
   }
   header.bar h1{
@@ -51,10 +51,28 @@
     display:flex; align-items:center; gap:6px; padding: 6px 4px; cursor:pointer;
   }
   .backbtn:active{ opacity:0.6; }
+  .unit-pill{
+    background: var(--surface); border:1px solid var(--line); color: var(--ink);
+    font-size: 12.5px; font-weight:700; padding: 7px 12px; border-radius: 999px; cursor:pointer; flex:none;
+  }
+  .unit-pill:active{ opacity:0.6; }
+
+  /* ---- segmented control ---- */
+  .seg-control{
+    display:flex; background: var(--surface); border:1px solid var(--line); border-radius: 12px;
+    padding: 3px; margin: 0 16px 16px;
+  }
+  .seg-btn{
+    flex:1; background:none; border:none; color: var(--ink-muted); font-size: 13.5px; font-weight:700;
+    padding: 9px 0; border-radius: 9px; cursor:pointer;
+  }
+  .seg-btn.active{ background: var(--brass); color:#1B1E19; }
 
   /* ---- views ---- */
-  .view{ display:none; flex:1; padding: 0 16px 100px; }
-  .view.active{ display:block; }
+  .view{ display:none; flex:1; }
+  .view.active{ display:flex; flex-direction:column; }
+  .panel{ display:none; padding: 0 16px 100px; }
+  .panel.active{ display:block; }
 
   /* ---- filter bar ---- */
   .filter-row{
@@ -118,32 +136,21 @@
   }
   .fab:active{ transform: scale(0.94); }
 
-  /* ---- exercise detail ---- */
-  .ex-hero{
-    width: 100%; aspect-ratio: 16/9; border-radius: var(--radius);
-    overflow:hidden; background: var(--surface); border:1px solid var(--line);
-    display:flex; align-items:center; justify-content:center; color: var(--ink-muted);
-    margin-bottom: 14px; position:relative;
-  }
-  .ex-hero img{ width:100%; height:100%; object-fit:cover; }
-  .ex-title-row{ display:flex; align-items:flex-start; justify-content:space-between; gap: 10px; }
-  .ex-title-row h2{ font-size: 22px; margin: 0 0 4px; font-weight:800; letter-spacing:-0.01em; }
-  .ex-tags{ display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
-  .ex-tags span{ font-size: 11px; color: var(--ink-muted); background: var(--surface); border:1px solid var(--line); padding: 3px 8px; border-radius: 7px; }
-  .iconbtn{
-    background: var(--surface); border:1px solid var(--line); color: var(--ink-muted);
-    width:36px; height:36px; border-radius: 10px; font-size:15px; cursor:pointer;
-    display:flex; align-items:center; justify-content:center; flex:none;
-  }
-  .iconbtn:active{ opacity:0.6; }
-
-  .stats-row{ display:flex; gap: 10px; margin: 14px 0 12px; }
-  .stat{
+  /* ---- summary panel ---- */
+  .summary-stats-row{ display:flex; gap:10px; margin-bottom: 12px; }
+  .summary-stats-row .stat{
     flex:1; background: var(--surface); border:1px solid var(--line); border-radius: 12px;
-    padding: 12px 10px; text-align:center;
+    padding: 12px 8px; text-align:center;
   }
-  .stat .num{ font-size: 22px; font-weight:800; font-variant-numeric: tabular-nums; color: var(--brass); }
-  .stat .lbl{ font-size: 11px; color: var(--ink-muted); margin-top: 2px; letter-spacing: 0.02em; }
+  .summary-stats-row .stat .num{ font-size: 20px; font-weight:800; font-variant-numeric: tabular-nums; color: var(--brass); }
+  .summary-stats-row .stat .lbl{ font-size: 10.5px; color: var(--ink-muted); margin-top: 2px; }
+
+  .volume-card{
+    background: var(--surface); border:1px solid var(--line); border-radius: var(--radius);
+    padding: 16px; margin-bottom: 12px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .volume-card .num{ font-size: 26px; font-weight:800; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .volume-card .lbl{ font-size: 12px; color: var(--ink-muted); margin-top:2px; }
 
   .trend-badge{
     display:flex; align-items:center; gap:10px; background: var(--surface); border:1px solid var(--line);
@@ -155,6 +162,52 @@
   .trend-up .arrow, .trend-up .h{ color: var(--green); }
   .trend-down .arrow, .trend-down .h{ color: var(--rust); }
   .trend-flat .arrow, .trend-flat .h{ color: var(--ink-muted); }
+
+  .summary-row{
+    display:flex; align-items:center; gap:12px; background: var(--surface); border:1px solid var(--line);
+    border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; cursor:pointer;
+  }
+  .summary-row:active{ transform: scale(0.99); }
+  .summary-row .thumb{
+    width:46px; height:46px; border-radius:10px; overflow:hidden; background: var(--surface-2);
+    flex:none; display:flex; align-items:center; justify-content:center; color: var(--ink-muted); font-size:9px;
+  }
+  .summary-row .thumb img{ width:100%; height:100%; object-fit:cover; }
+  .summary-row .info{ flex:1; min-width:0; }
+  .summary-row .info .name{ font-weight:700; font-size:14px; }
+  .summary-row .info .sub2{ font-size:11.5px; color: var(--ink-muted); margin-top:2px; }
+  .summary-row .right{ text-align:right; flex:none; }
+  .summary-row .right .arrow{ font-size: 17px; font-weight:800; }
+  .summary-row .right .lastd{ font-size: 10.5px; margin-top:2px; }
+
+  /* ---- exercise detail ---- */
+  .ex-hero{
+    width: 100%; aspect-ratio: 16/9; border-radius: var(--radius);
+    overflow:hidden; background: var(--surface); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; color: var(--ink-muted);
+    margin-bottom: 14px; position:relative;
+  }
+  .ex-hero img{ width:100%; height:100%; object-fit:cover; }
+  .ex-title-row{ display:flex; align-items:flex-start; justify-content:space-between; gap: 10px; padding: 0 16px; }
+  .ex-title-row h2{ font-size: 22px; margin: 0 0 4px; font-weight:800; letter-spacing:-0.01em; }
+  .ex-tags{ display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+  .ex-tags span{ font-size: 11px; color: var(--ink-muted); background: var(--surface); border:1px solid var(--line); padding: 3px 8px; border-radius: 7px; }
+  .iconbtn{
+    background: var(--surface); border:1px solid var(--line); color: var(--ink-muted);
+    width:36px; height:36px; border-radius: 10px; font-size:15px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; flex:none;
+  }
+  .iconbtn:active{ opacity:0.6; }
+  .ex-scroll{ flex:1; overflow-y:auto; padding: 0 16px 100px; }
+  .ex-hero-wrap{ padding: 0 16px; }
+
+  .stats-row{ display:flex; gap: 10px; margin: 14px 0 12px; }
+  .stat{
+    flex:1; background: var(--surface); border:1px solid var(--line); border-radius: 12px;
+    padding: 12px 10px; text-align:center;
+  }
+  .stat .num{ font-size: 22px; font-weight:800; font-variant-numeric: tabular-nums; color: var(--brass); }
+  .stat .lbl{ font-size: 11px; color: var(--ink-muted); margin-top: 2px; letter-spacing: 0.02em; }
 
   .charts-wrap{ display:flex; flex-direction:column; gap:14px; margin-bottom: 6px; }
   .chart-card{ background: var(--surface); border:1px solid var(--line); border-radius: var(--radius); padding: 14px 14px 10px; }
@@ -170,7 +223,9 @@
   }
   .session .srow{ display:flex; justify-content:space-between; align-items:center; }
   .session .date{ font-weight:700; font-size:14.5px; }
-  .session .del{ background:none; border:none; color: var(--ink-muted); font-size:13px; cursor:pointer; padding:4px; }
+  .session .actions{ display:flex; gap:14px; }
+  .session .actions button{ background:none; border:none; color: var(--ink-muted); font-size:13px; cursor:pointer; padding:4px; }
+  .session .actions button.edit{ color: var(--brass); }
   .sets-line{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
   .set-chip{
     background: var(--surface-2); border-radius: 8px; padding: 6px 10px;
@@ -253,47 +308,66 @@
 <body>
 <div class="app">
 
-  <!-- HOME VIEW -->
+  <!-- HOME VIEW (Resumen + Ejercicios tabs) -->
   <div id="view-home" class="view active">
     <header class="bar">
       <div>
         <h1>Bitácora</h1>
         <div class="sub" id="home-sub">tu progreso, ejercicio por ejercicio</div>
       </div>
+      <button class="unit-pill" id="unit-pill-btn" onclick="toggleUnit()"></button>
     </header>
-    <div id="home-filters" class="filter-row"></div>
-    <div id="home-grid" class="grid"></div>
-    <div id="home-empty" class="empty" style="display:none;">
-      <div class="big">🏋️</div>
-      <p>Todavía no agregas ejercicios.<br>Toca el botón + para crear el primero.</p>
+
+    <div class="seg-control">
+      <button class="seg-btn" id="seg-summary" onclick="setPanel('summary')">Resumen</button>
+      <button class="seg-btn" id="seg-list" onclick="setPanel('list')">Ejercicios</button>
+    </div>
+
+    <!-- SUMMARY PANEL -->
+    <div id="panel-summary" class="panel">
+      <div class="summary-stats-row" id="summary-stats"></div>
+      <div class="volume-card" id="summary-volume"></div>
+      <div id="summary-trend"></div>
+      <div class="section-label">Tus ejercicios</div>
+      <div id="summary-list"></div>
+    </div>
+
+    <!-- LIST PANEL -->
+    <div id="panel-list" class="panel">
+      <div id="home-filters" class="filter-row"></div>
+      <div id="home-grid" class="grid"></div>
+      <div id="home-empty" class="empty" style="display:none;"></div>
     </div>
   </div>
 
   <!-- EXERCISE DETAIL VIEW -->
   <div id="view-exercise" class="view">
     <header class="bar">
-      <button class="backbtn" onclick="goHome()">‹ Ejercicios</button>
+      <button class="backbtn" onclick="goHome()">‹ Volver</button>
+      <button class="unit-pill" id="unit-pill-btn-2" onclick="toggleUnit()"></button>
     </header>
-    <div class="ex-hero" id="ex-hero"></div>
-    <div class="ex-title-row">
-      <div>
-        <h2 id="ex-name"></h2>
-        <div class="sub" id="ex-sub" style="color:var(--ink-muted); font-size:13px;"></div>
-        <div class="ex-tags" id="ex-tags"></div>
+    <div class="ex-scroll">
+      <div class="ex-hero-wrap"><div class="ex-hero" id="ex-hero"></div></div>
+      <div class="ex-title-row">
+        <div>
+          <h2 id="ex-name"></h2>
+          <div class="sub" id="ex-sub" style="color:var(--ink-muted); font-size:13px;"></div>
+          <div class="ex-tags" id="ex-tags"></div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="iconbtn" onclick="openEditExercise()">✎</button>
+          <button class="iconbtn" onclick="confirmDeleteExercise()">🗑</button>
+        </div>
       </div>
-      <div style="display:flex; gap:8px;">
-        <button class="iconbtn" onclick="openEditExercise()">✎</button>
-        <button class="iconbtn" onclick="confirmDeleteExercise()">🗑</button>
+
+      <div style="padding: 0 16px;">
+        <div class="stats-row" id="ex-stats"></div>
+        <div id="ex-trend"></div>
+        <div class="charts-wrap" id="ex-charts"></div>
+        <div class="section-label">Historial de series</div>
+        <div id="ex-sessions"></div>
       </div>
     </div>
-
-    <div class="stats-row" id="ex-stats"></div>
-    <div id="ex-trend"></div>
-
-    <div class="charts-wrap" id="ex-charts"></div>
-
-    <div class="section-label">Historial de series</div>
-    <div id="ex-sessions"></div>
   </div>
 
   <button class="fab" id="fab" onclick="onFabClick()">+</button>
@@ -325,16 +399,16 @@
     </div>
   </div>
 
-  <!-- SHEET: new session -->
+  <!-- SHEET: new/edit session -->
   <div class="sheet-overlay" id="sheet-session">
     <div class="sheet">
-      <h3>Nueva sesión</h3>
+      <h3 id="sheet-session-title">Nueva sesión</h3>
       <div class="field">
         <label>Fecha</label>
         <input type="date" id="input-session-date">
       </div>
       <div class="field">
-        <label>Series (repeticiones × peso)</label>
+        <label id="sets-editor-label">Series (repeticiones × peso)</label>
         <div class="sets-editor" id="sets-editor"></div>
         <button class="add-set-btn" onclick="addSetRow()">+ Agregar serie</button>
       </div>
@@ -364,6 +438,38 @@ const SESSION_FLAGS = [
   { id:'subir',   label:'Subir peso',  cls:'flag-subir' },
   { id:'bajar',   label:'Bajar peso',  cls:'flag-bajar' },
 ];
+const LB_PER_KG = 2.20462;
+
+/* ---------------- unit preference ---------------- */
+let unitPref = localStorage.getItem('gymUnitPref') || 'kg';
+function unitLabel(){ return unitPref === 'kg' ? 'kg' : 'lb'; }
+function toDisplayWeight(kg){
+  if(kg === null || kg === undefined || isNaN(kg)) return kg;
+  const v = unitPref === 'kg' ? kg : kg * LB_PER_KG;
+  return Math.round(v * 10) / 10;
+}
+function toKgFromDisplay(val){
+  if(val === null || val === undefined || isNaN(val)) return val;
+  return unitPref === 'kg' ? val : val / LB_PER_KG;
+}
+function toggleUnit(){
+  unitPref = unitPref === 'kg' ? 'lb' : 'kg';
+  localStorage.setItem('gymUnitPref', unitPref);
+  refreshUnitPills();
+  refreshCurrentScreen();
+}
+function refreshUnitPills(){
+  const lbl = unitLabel().toUpperCase();
+  const a = document.getElementById('unit-pill-btn'); if(a) a.textContent = lbl;
+  const b = document.getElementById('unit-pill-btn-2'); if(b) b.textContent = lbl;
+}
+function refreshCurrentScreen(){
+  if(document.getElementById('view-exercise').classList.contains('active')){
+    renderExercise();
+  } else {
+    renderHome();
+  }
+}
 
 /* ---------------- DB ---------------- */
 let db;
@@ -412,9 +518,11 @@ let sessions = [];
 let currentExerciseId = null;
 let pendingPhotoDataUrl = null;
 let editingExerciseId = null;
+let editingSessionId = null;
 let pendingExTags = [];
 let pendingSessionFlags = [];
-let activeFilter = null; // muscle group filter on home
+let activeFilter = null;
+let currentPanel = 'summary';
 
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
 
@@ -456,8 +564,140 @@ function relativeLabel(iso){
   if(n < 0) return formatDate(iso);
   return `hace ${n} días`;
 }
+function lastDoneClass(iso){
+  const n = daysSince(iso);
+  return n <= 3 ? 'ok' : (n <= 10 ? 'warn' : 'stale');
+}
 
-/* ---------------- rendering: home ---------------- */
+/* ---------------- trend math ---------------- */
+function estimated1RM(reps, weight){ return weight * (1 + reps/30); }
+
+function scoresForExercise(exId){
+  return sessions.filter(s => s.exerciseId === exId)
+    .sort((a,b) => a.date.localeCompare(b.date))
+    .map(s => Math.max(...s.sets.map(st => estimated1RM(st.reps, st.weight))));
+}
+
+function computeTrendFromScores(scoresAsc){
+  if(scoresAsc.length < 2) return null;
+  const windowSize = Math.min(3, Math.floor(scoresAsc.length/2)) || 1;
+  const recent = scoresAsc.slice(-windowSize);
+  const previous = scoresAsc.slice(-windowSize*2, -windowSize);
+  const avg = arr => arr.reduce((a,b)=>a+b,0)/arr.length;
+  const recentAvg = avg(recent);
+  const prevAvg = previous.length ? avg(previous) : scoresAsc[0];
+  const change = prevAvg ? ((recentAvg - prevAvg) / prevAvg) * 100 : 0;
+  let cls, arrow;
+  if(change > 3){ cls='trend-up'; arrow='↑'; }
+  else if(change < -3){ cls='trend-down'; arrow='↓'; }
+  else { cls='trend-flat'; arrow='→'; }
+  return { change, cls, arrow, recentN: recent.length, prevN: previous.length || recent.length };
+}
+
+/* ---------------- panel switching ---------------- */
+function setPanel(name){
+  currentPanel = name;
+  document.getElementById('panel-summary').classList.toggle('active', name === 'summary');
+  document.getElementById('panel-list').classList.toggle('active', name === 'list');
+  document.getElementById('seg-summary').classList.toggle('active', name === 'summary');
+  document.getElementById('seg-list').classList.toggle('active', name === 'list');
+  if(name === 'summary') renderSummary(); else renderList();
+  updateFabVisibility();
+}
+
+function updateFabVisibility(){
+  const fab = document.getElementById('fab');
+  const inExercise = document.getElementById('view-exercise').classList.contains('active');
+  const show = inExercise || (currentPanel === 'list');
+  fab.style.display = show ? 'flex' : 'none';
+}
+
+/* ---------------- rendering: home (summary + list) ---------------- */
+function renderHome(){
+  refreshUnitPills();
+  document.getElementById('home-sub').textContent = exercises.length + (exercises.length===1 ? ' ejercicio' : ' ejercicios');
+  if(currentPanel === 'summary') renderSummary(); else renderList();
+  updateFabVisibility();
+}
+
+function renderSummary(){
+  const totalExercises = exercises.length;
+  const totalSessions = sessions.length;
+  const sessionsThisWeek = sessions.filter(s => daysSince(s.date) <= 6).length;
+
+  document.getElementById('summary-stats').innerHTML = `
+    <div class="stat"><div class="num">${totalExercises}</div><div class="lbl">ejercicios</div></div>
+    <div class="stat"><div class="num">${totalSessions}</div><div class="lbl">sesiones</div></div>
+    <div class="stat"><div class="num">${sessionsThisWeek}</div><div class="lbl">esta semana</div></div>
+  `;
+
+  const totalVolumeKg = sessions.reduce((sum, s) => sum + s.sets.reduce((a,st) => a + st.reps*st.weight, 0), 0);
+  const totalVolumeDisplay = Math.round(toDisplayWeight(totalVolumeKg)).toLocaleString('es');
+  document.getElementById('summary-volume').innerHTML = `
+    <div><div class="num">${totalVolumeDisplay} ${unitLabel()}</div><div class="lbl">volumen total levantado (reps × peso, histórico)</div></div>
+  `;
+
+  // overall trend: average change across exercises with enough data
+  const changes = exercises.map(ex => computeTrendFromScores(scoresForExercise(ex.id))).filter(Boolean);
+  const trendEl = document.getElementById('summary-trend');
+  if(changes.length === 0){
+    trendEl.innerHTML = `
+      <div class="trend-badge trend-flat">
+        <div class="arrow">•</div>
+        <div class="txt"><div class="h">Aún no hay suficiente historial</div><div class="d">Registra al menos 2 sesiones en un ejercicio para ver tu avance general.</div></div>
+      </div>`;
+  } else {
+    const avgChange = changes.reduce((a,c) => a + c.change, 0) / changes.length;
+    let cls, arrow, headline;
+    if(avgChange > 3){ cls='trend-up'; arrow='↑'; headline = `Buen avance · +${avgChange.toFixed(0)}%`; }
+    else if(avgChange < -3){ cls='trend-down'; arrow='↓'; headline = `En descenso · ${avgChange.toFixed(0)}%`; }
+    else { cls='trend-flat'; arrow='→'; headline = 'Avance estable'; }
+    trendEl.innerHTML = `
+      <div class="trend-badge ${cls}">
+        <div class="arrow">${arrow}</div>
+        <div class="txt"><div class="h">${headline}</div><div class="d">Promedio de carga estimada en ${changes.length} ${changes.length===1?'ejercicio':'ejercicios'} con historial suficiente.</div></div>
+      </div>`;
+  }
+
+  // per-exercise rows, most recently trained first
+  const rows = exercises.map(ex => {
+    const exSessions = sessions.filter(s => s.exerciseId === ex.id).sort((a,b) => b.date.localeCompare(a.date));
+    const last = exSessions[0] || null;
+    const trend = computeTrendFromScores(scoresForExercise(ex.id));
+    return { ex, last, trend };
+  }).sort((a,b) => {
+    if(!a.last && !b.last) return a.ex.name.localeCompare(b.ex.name);
+    if(!a.last) return 1;
+    if(!b.last) return -1;
+    return b.last.date.localeCompare(a.last.date);
+  });
+
+  const listEl = document.getElementById('summary-list');
+  if(rows.length === 0){
+    listEl.innerHTML = `<div class="empty" style="margin-top:20px;"><p>Agrega tu primer ejercicio desde la pestaña "Ejercicios".</p></div>`;
+    return;
+  }
+  listEl.innerHTML = rows.map(({ex, last, trend}) => {
+    const lastWeightKg = last ? Math.max(...last.sets.map(st => st.weight)) : null;
+    const lastReps = last ? last.sets.reduce((a,st) => a+st.reps, 0) : null;
+    const subText = last ? `${toDisplayWeight(lastWeightKg)} ${unitLabel()} máx · ${lastReps} reps totales` : 'sin sesiones aún';
+    const arrowHtml = trend ? `<span class="${trend.cls}">${trend.arrow}</span>` : `<span style="color:var(--ink-muted)">•</span>`;
+    const lastdHtml = last ? `<span class="lastd ${lastDoneClass(last.date)}">${relativeLabel(last.date)}</span>` : '';
+    return `
+      <div class="summary-row" onclick="openExercise('${ex.id}')">
+        <div class="thumb">${ex.photo ? `<img src="${ex.photo}">` : ''}</div>
+        <div class="info">
+          <div class="name">${escapeHtml(ex.name)}</div>
+          <div class="sub2">${subText}</div>
+        </div>
+        <div class="right">
+          <div class="arrow">${arrowHtml}</div>
+          ${lastdHtml}
+        </div>
+      </div>`;
+  }).join('');
+}
+
 function renderHomeFilters(){
   const used = new Set();
   exercises.forEach(ex => (ex.tags||[]).forEach(t => used.add(t)));
@@ -468,15 +708,9 @@ function renderHomeFilters(){
   row.innerHTML = `<button class="filter-chip ${activeFilter===null?'active':''}" onclick="setFilter(null)">Todos</button>` +
     groups.map(g => `<button class="filter-chip ${activeFilter===g?'active':''}" onclick="setFilter('${g}')">${g}</button>`).join('');
 }
-function setFilter(g){ activeFilter = g; renderHome(); }
+function setFilter(g){ activeFilter = g; renderList(); }
 
-function lastDoneInfo(exId){
-  const exSessions = sessions.filter(s => s.exerciseId === exId).sort((a,b) => b.date.localeCompare(a.date));
-  if(exSessions.length === 0) return null;
-  return exSessions[0].date;
-}
-
-function renderHome(){
+function renderList(){
   renderHomeFilters();
   const grid = document.getElementById('home-grid');
   const empty = document.getElementById('home-empty');
@@ -488,27 +722,21 @@ function renderHome(){
   if(exercises.length === 0){
     empty.style.display = 'block';
     empty.innerHTML = `<div class="big">🏋️</div><p>Todavía no agregas ejercicios.<br>Toca el botón + para crear el primero.</p>`;
-    document.getElementById('home-sub').textContent = 'tu progreso, ejercicio por ejercicio';
     return;
   }
   if(list.length === 0){
     empty.style.display = 'block';
     empty.innerHTML = `<div class="big">🔍</div><p>Ningún ejercicio con esa etiqueta todavía.</p>`;
-    document.getElementById('home-sub').textContent = exercises.length + (exercises.length===1 ? ' ejercicio' : ' ejercicios');
     return;
   }
   empty.style.display = 'none';
-  document.getElementById('home-sub').textContent = exercises.length + (exercises.length===1 ? ' ejercicio' : ' ejercicios');
 
   list.sort((a,b)=> a.name.localeCompare(b.name)).forEach(ex => {
-    const last = lastDoneInfo(ex.id);
+    const exSessions = sessions.filter(s => s.exerciseId === ex.id).sort((a,b) => b.date.localeCompare(a.date));
+    const last = exSessions[0] ? exSessions[0].date : null;
     let lastHtml, lastCls;
     if(!last){ lastHtml = 'sin registro'; lastCls = 'none'; }
-    else {
-      const n = daysSince(last);
-      lastCls = n <= 3 ? 'ok' : (n <= 10 ? 'warn' : 'stale');
-      lastHtml = relativeLabel(last);
-    }
+    else { lastCls = lastDoneClass(last); lastHtml = relativeLabel(last); }
     const tagsHtml = (ex.tags||[]).slice(0,2).map(t => `<span>${t}</span>`).join('');
     const card = document.createElement('div');
     card.className = 'card';
@@ -535,7 +763,9 @@ function openExercise(id){
   currentExerciseId = id;
   document.getElementById('view-home').classList.remove('active');
   document.getElementById('view-exercise').classList.add('active');
+  refreshUnitPills();
   renderExercise();
+  updateFabVisibility();
 }
 
 function goHome(){
@@ -543,10 +773,6 @@ function goHome(){
   document.getElementById('view-exercise').classList.remove('active');
   document.getElementById('view-home').classList.add('active');
   renderHome();
-}
-
-function estimated1RM(reps, weight){
-  return weight * (1 + reps/30);
 }
 
 function renderExercise(){
@@ -561,12 +787,11 @@ function renderExercise(){
   const exSessionsDesc = exSessions.slice().reverse();
   document.getElementById('ex-sub').textContent = exSessions.length + (exSessions.length===1 ? ' sesión registrada' : ' sesiones registradas');
 
-  // stats
-  let maxWeight = 0, totalSets = 0, lastDate = null;
-  exSessions.forEach(s => { s.sets.forEach(st => { if(st.weight > maxWeight) maxWeight = st.weight; totalSets++; }); });
+  let maxWeightKg = 0, totalSets = 0, lastDate = null;
+  exSessions.forEach(s => { s.sets.forEach(st => { if(st.weight > maxWeightKg) maxWeightKg = st.weight; totalSets++; }); });
   if(exSessions.length){ lastDate = exSessionsDesc[0].date; }
   document.getElementById('ex-stats').innerHTML = `
-    <div class="stat"><div class="num">${maxWeight || '—'}</div><div class="lbl">peso máx (kg)</div></div>
+    <div class="stat"><div class="num">${maxWeightKg ? toDisplayWeight(maxWeightKg) : '—'}</div><div class="lbl">peso máx (${unitLabel()})</div></div>
     <div class="stat"><div class="num">${totalSets}</div><div class="lbl">series totales</div></div>
     <div class="stat"><div class="num" style="font-size:15px;">${lastDate ? relativeLabel(lastDate) : '—'}</div><div class="lbl">última vez</div></div>
   `;
@@ -580,7 +805,7 @@ function renderExercise(){
     list.innerHTML = `<div class="empty" style="margin-top:20px;"><p>Aún no registras sesiones para este ejercicio.<br>Toca + para agregar la primera.</p></div>`;
   } else {
     exSessionsDesc.forEach(s => {
-      const chips = s.sets.map((st,i) => `<span class="set-chip">S${i+1} · <b>${st.reps}</b>× <b>${st.weight}kg</b></span>`).join('');
+      const chips = s.sets.map((st,i) => `<span class="set-chip">S${i+1} · <b>${st.reps}</b>× <b>${toDisplayWeight(st.weight)}${unitLabel()}</b></span>`).join('');
       const flags = (s.flags||[]).map(fid => {
         const f = SESSION_FLAGS.find(x => x.id === fid);
         return f ? `<span class="flag-pill ${f.cls}">${f.label}</span>` : '';
@@ -590,7 +815,10 @@ function renderExercise(){
       div.innerHTML = `
         <div class="srow">
           <div class="date">${formatDate(s.date)}</div>
-          <button class="del" onclick="deleteSession('${s.id}')">Eliminar</button>
+          <div class="actions">
+            <button class="edit" onclick="openEditSession('${s.id}')">Editar</button>
+            <button onclick="deleteSession('${s.id}')">Eliminar</button>
+          </div>
         </div>
         <div class="sets-line">${chips}</div>
         ${flags ? `<div class="flag-line">${flags}</div>` : ''}
@@ -601,7 +829,7 @@ function renderExercise(){
   }
 }
 
-/* ---------------- trend indicator ---------------- */
+/* ---------------- trend badge (exercise detail) ---------------- */
 function renderTrend(exSessionsAsc){
   const el = document.getElementById('ex-trend');
   if(exSessionsAsc.length === 0){ el.innerHTML = ''; return; }
@@ -613,27 +841,19 @@ function renderTrend(exSessionsAsc){
       </div>`;
     return;
   }
-
   const scores = exSessionsAsc.map(s => Math.max(...s.sets.map(st => estimated1RM(st.reps, st.weight))));
-  const windowSize = Math.min(3, Math.floor(scores.length/2)) || 1;
-  const recent = scores.slice(-windowSize);
-  const previous = scores.slice(-windowSize*2, -windowSize);
-  const avg = arr => arr.reduce((a,b)=>a+b,0)/arr.length;
-  const recentAvg = avg(recent);
-  const prevAvg = previous.length ? avg(previous) : scores[0];
-  const change = prevAvg ? ((recentAvg - prevAvg) / prevAvg) * 100 : 0;
-
-  let cls, arrow, headline;
-  if(change > 3){ cls='trend-up'; arrow='↑'; headline = `Progresando · +${change.toFixed(0)}%`; }
-  else if(change < -3){ cls='trend-down'; arrow='↓'; headline = `Bajando · ${change.toFixed(0)}%`; }
-  else { cls='trend-flat'; arrow='→'; headline = 'Estable'; }
+  const t = computeTrendFromScores(scores);
+  let headline;
+  if(t.cls === 'trend-up') headline = `Progresando · +${t.change.toFixed(0)}%`;
+  else if(t.cls === 'trend-down') headline = `Bajando · ${t.change.toFixed(0)}%`;
+  else headline = 'Estable';
 
   el.innerHTML = `
-    <div class="trend-badge ${cls}">
-      <div class="arrow">${arrow}</div>
+    <div class="trend-badge ${t.cls}">
+      <div class="arrow">${t.arrow}</div>
       <div class="txt">
         <div class="h">${headline}</div>
-        <div class="d">Comparando tu carga estimada de las últimas ${recent.length} sesiones vs. las ${previous.length || recent.length} anteriores.</div>
+        <div class="d">Comparando tu carga estimada de las últimas ${t.recentN} sesiones vs. las ${t.prevN} anteriores.</div>
       </div>
     </div>`;
 }
@@ -647,13 +867,13 @@ function renderCharts(exSessionsAsc){
     return;
   }
   const recent = exSessionsAsc.slice(-12);
-  const weightPoints = recent.map(s => Math.max(...s.sets.map(st => st.weight)));
+  const weightPoints = recent.map(s => toDisplayWeight(Math.max(...s.sets.map(st => st.weight))));
   const repsPoints = recent.map(s => s.sets.reduce((a,st)=>a+st.reps,0));
   const labels = recent.map(s => { const [,m,d] = s.date.split('-'); return `${parseInt(d)}/${parseInt(m)}`; });
 
   wrap.innerHTML = `
     <div class="chart-card">
-      <div class="chart-title">Peso máximo por sesión (kg)</div>
+      <div class="chart-title">Peso máximo por sesión (${unitLabel()})</div>
       ${lineChartSvg(weightPoints, labels, getComputedCss('--brass'))}
     </div>
     <div class="chart-card">
@@ -668,7 +888,7 @@ function getComputedCss(varName){
 }
 
 function lineChartSvg(values, labels, color){
-  const W = 500, H = 160, padL = 30, padR = 12, padT = 14, padB = 26;
+  const W = 500, H = 160, padL = 34, padR = 12, padT = 14, padB = 26;
   const min = Math.min(...values), max = Math.max(...values);
   const range = (max - min) || 1;
   const n = values.length;
@@ -722,7 +942,7 @@ function barChartSvg(values, labels, color){
 function onFabClick(){
   if(document.getElementById('view-exercise').classList.contains('active')){
     openNewSession();
-  } else {
+  } else if(currentPanel === 'list'){
     openNewExercise();
   }
 }
@@ -822,6 +1042,9 @@ function toggleSessionFlag(id){
 }
 
 function openNewSession(){
+  editingSessionId = null;
+  document.getElementById('sheet-session-title').textContent = 'Nueva sesión';
+  document.getElementById('sets-editor-label').textContent = `Series (repeticiones × peso en ${unitLabel()})`;
   document.getElementById('input-session-date').value = new Date().toISOString().slice(0,10);
   document.getElementById('input-session-notes').value = '';
   document.getElementById('sets-editor').innerHTML = '';
@@ -831,15 +1054,32 @@ function openNewSession(){
   openSheet('sheet-session');
 }
 
-function addSetRow(){
+function openEditSession(id){
+  const s = sessions.find(x => x.id === id);
+  if(!s) return;
+  editingSessionId = id;
+  document.getElementById('sheet-session-title').textContent = 'Editar sesión';
+  document.getElementById('sets-editor-label').textContent = `Series (repeticiones × peso en ${unitLabel()})`;
+  document.getElementById('input-session-date').value = s.date;
+  document.getElementById('input-session-notes').value = s.notes || '';
+  pendingSessionFlags = (s.flags||[]).slice();
+  renderFlagPicker();
+  document.getElementById('sets-editor').innerHTML = '';
+  s.sets.forEach(st => addSetRow(st));
+  openSheet('sheet-session');
+}
+
+function addSetRow(prefillKg){
   const editor = document.getElementById('sets-editor');
   const idx = editor.children.length + 1;
+  const repsVal = prefillKg ? prefillKg.reps : '';
+  const weightVal = prefillKg ? toDisplayWeight(prefillKg.weight) : '';
   const row = document.createElement('div');
   row.className = 'set-edit-row';
   row.innerHTML = `
     <div class="idx">${idx}</div>
-    <input type="number" inputmode="numeric" placeholder="reps" min="0">
-    <input type="number" inputmode="decimal" placeholder="kg" min="0" step="0.5">
+    <input type="number" inputmode="numeric" placeholder="reps" min="0" value="${repsVal}">
+    <input type="number" inputmode="decimal" placeholder="${unitLabel()}" min="0" step="0.5" value="${weightVal}">
     <button class="rm" onclick="this.parentElement.remove(); renumberSets();">×</button>
   `;
   editor.appendChild(row);
@@ -859,15 +1099,23 @@ async function saveSession(){
   rows.forEach(row => {
     const inputs = row.querySelectorAll('input');
     const reps = parseFloat(inputs[0].value);
-    const weight = parseFloat(inputs[1].value);
-    if(!isNaN(reps) && !isNaN(weight)){ sets.push({ reps, weight }); }
+    const weightDisplay = parseFloat(inputs[1].value);
+    if(!isNaN(reps) && !isNaN(weightDisplay)){ sets.push({ reps, weight: toKgFromDisplay(weightDisplay) }); }
   });
   if(sets.length === 0){ alert('Agrega al menos una serie con repeticiones y peso.'); return; }
 
   const notes = document.getElementById('input-session-notes').value.trim();
-  const session = { id: uid(), exerciseId: currentExerciseId, date, sets, notes, flags: pendingSessionFlags.slice(), createdAt: Date.now() };
-  sessions.push(session);
-  await dbPut('sessions', session);
+
+  if(editingSessionId){
+    const s = sessions.find(x => x.id === editingSessionId);
+    s.date = date; s.sets = sets; s.notes = notes; s.flags = pendingSessionFlags.slice();
+    await dbPut('sessions', s);
+  } else {
+    const session = { id: uid(), exerciseId: currentExerciseId, date, sets, notes, flags: pendingSessionFlags.slice(), createdAt: Date.now() };
+    sessions.push(session);
+    await dbPut('sessions', session);
+  }
+  editingSessionId = null;
   closeSheet('sheet-session');
   renderExercise();
 }
@@ -888,10 +1136,11 @@ document.querySelectorAll('.sheet-overlay').forEach(ov => {
 
 /* ---------------- init ---------------- */
 (async function init(){
+  refreshUnitPills();
   await openDB();
   exercises = await dbGetAll('exercises');
   sessions = await dbGetAll('sessions');
-  renderHome();
+  setPanel('summary');
 })();
 </script>
 </body>
